@@ -16,7 +16,7 @@ const dbConfig = {
     host: "localhost",      // Servidor
     port: 3306,             // Puerto
     user: "root",           // Usuario
-    password: "123456",     // Contraseña
+    password: "5546515Pizza13.",     // Contraseña
     database: "quantia",     // Base 
     waitForConnections: true,   // Si todas las conexiones estan ocupadas deben esperar
     connectionLimit:10,     // Limite de conexiones simultaneas
