@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FinanceHub - Depósitos y Retiros</title>
+    <title>Quantia - Deposits and Withdrawals</title>
     <style>
         * {
             margin: 0;
@@ -447,7 +447,7 @@
                     <li><a href="/market">Market</a></li>
                     <li><a href="/balance" class="active">Balance</a></li>
                     <li><a href="/port-selector">Portfolio</a></li>
-                    <li><a href="/analyse">Analyse</a></li>
+                    <li><a href="/analyse">Analysis</a></li>
                 </ul>
             </nav>
 <div class="user-profile" onclick="toggleUserMenu(event)">
@@ -467,24 +467,24 @@
         <div class="menu-items">
             <div class="menu-item" onclick="handleMenuClick('profile')">
                 <span>👤</span>
-                Ver Perfil
+                Profile
             </div>
             
             <div class="menu-item" onclick="handleMenuClick('settings')">
                 <span>⚙️</span>
-                Configuración
+                Configuration
             </div>
             
             <div class="menu-item" onclick="handleMenuClick('help')">
                 <span>❓</span>
-                Ayuda
+                Help
             </div>
             
             <div class="menu-divider"></div>
             
             <div class="menu-item logout" onclick="handleMenuClick('logout')">
                 <span>🚪</span>
-                Cerrar Sesión
+                Log Out
             </div>
         </div>
     </div>
@@ -493,15 +493,15 @@
     </header>
 
     <main class="main-container">
-        <h1 class="page-title">Gestión de Cuenta</h1>
-        <p class="page-subtitle">Realiza depósitos y retiros de tu cuenta de inversión</p>
+        <h1 class="page-title">Account Management</h1>
+        <p class="page-subtitle">Make deposits and withdrawals from your investment account</p>
 
         <!-- Sección de saldos -->
         <section class="balance-section">
             <div class="balance-card">
-                <div class="balance-label">Saldo Disponible</div>
+                <div class="balance-label">Available Balance</div>
                 <div class="balance-amount neutral" id="balanceAmount">$0.00</div>
-                <div class="balance-change neutral" id="balanceStatus">Cargando...</div>
+                <div class="balance-change neutral" id="balanceStatus">Loading...</div>
             </div>
         </section>
 
@@ -511,11 +511,11 @@
             <div class="transaction-card">
                 <div class="transaction-title">
                     <div class="transaction-icon deposit-icon">💰</div>
-                    Depositar Fondos
+                    Deposit Funds
                 </div>
                 <form id="depositForm">
                     <div class="form-group">
-                        <label class="form-label" for="depositAmount">Cantidad a depositar</label>
+                        <label class="form-label" for="depositAmount">Amount to deposit</label>
                         <input type="number" id="depositAmount" class="form-input" placeholder="$0.00" min="1" step="0.01">
                         <div class="amount-shortcuts">
                             <button type="button" class="amount-btn" onclick="setAmount('deposit', 1000)">$1,000</button>
@@ -525,16 +525,16 @@
                         </div>
                     </div>
                     <div class="form-group">
-                        <label class="form-label" for="depositMethod">Método de pago</label>
+                        <label class="form-label" for="depositMethod">Payment method</label>
                         <select id="depositMethod" class="form-select">
-                            <option value="">Seleccionar método</option>
-                            <option value="bank">Transferencia bancaria</option>
-                            <option value="card">Tarjeta de débito</option>
-                            <option value="crypto">Criptomoneda</option>
+                            <option value="">Select method</option>
+                            <option value="bank">Bank transfer</option>
+                            <option value="card">Debit card</option>
+                            <option value="crypto">Cryptocurrency</option>
                             <option value="paypal">PayPal</option>
                         </select>
                     </div>
-                    <button type="submit" class="transaction-btn deposit-btn" id="depositBtn">Depositar Fondos</button>
+                    <button type="submit" class="transaction-btn deposit-btn" id="depositBtn">Deposit Funds</button>
                 </form>
             </div>
 
@@ -542,11 +542,11 @@
             <div class="transaction-card">
                 <div class="transaction-title">
                     <div class="transaction-icon withdraw-icon">💸</div>
-                    Retirar Fondos
+                    Withdraw Funds
                 </div>
                 <form id="withdrawForm">
                     <div class="form-group">
-                        <label class="form-label" for="withdrawAmount">Cantidad a retirar</label>
+                        <label class="form-label" for="withdrawAmount">Amount to withdraw</label>
                         <input type="number" id="withdrawAmount" class="form-input" placeholder="$0.00" min="1" step="0.01">
                         <div class="amount-shortcuts">
                             <button type="button" class="amount-btn" onclick="setAmount('withdraw', 1000)">$1,000</button>
@@ -556,22 +556,22 @@
                         </div>
                     </div>
                     <div class="form-group">
-                        <label class="form-label" for="withdrawMethod">Método de retiro</label>
+                        <label class="form-label" for="withdrawMethod">Withdrawal method</label>
                         <select id="withdrawMethod" class="form-select">
-                            <option value="">Seleccionar método</option>
-                            <option value="bank">Transferencia bancaria</option>
-                            <option value="crypto">Criptomoneda</option>
+                            <option value="">Select method</option>
+                            <option value="bank">Bank transfer</option>
+                            <option value="crypto">Cryptocurrency</option>
                             <option value="paypal">PayPal</option>
                         </select>
                     </div>
-                    <button type="submit" class="transaction-btn withdraw-btn" id="withdrawBtn">Retirar Fondos</button>
+                    <button type="submit" class="transaction-btn withdraw-btn" id="withdrawBtn">Withdrawal method</button>
                 </form>
             </div>
         </section>
 
         <!-- Transacciones recientes -->
         <section class="recent-transactions">
-            <h2 class="section-title">Transacciones Recientes</h2>
+            <h2 class="section-title">Recent Transactions</h2>
             <div class="transaction-list" id="transactionList">
                 <!-- Las transacciones se cargarán dinámicamente aquí -->
             </div>
@@ -604,7 +604,7 @@
         ]);
 
         if (!userResponse.ok || !transactionsResponse.ok) {
-            throw new Error(userResponse.ok ? 'Error al cargar transacciones' : 'Error al cargar datos del usuario');
+            throw new Error(userResponse.ok ? 'Error loading transactions' : 'Error loading user data');
         }
 
         const userData = await userResponse.json();
@@ -616,15 +616,15 @@
 
         // Actualizar UI
         document.getElementById('balanceAmount').textContent = `$${currentBalance.toFixed(2)}`;
-        document.getElementById('balanceStatus').textContent = currentBalance > 0 ? 'Listo para invertir' : 'Sin fondos disponibles';
+        document.getElementById('balanceStatus').textContent = currentBalance > 0 ? 'Ready to invest' : 'Without available funds';
         renderTransactions();
 
     } catch (error) {
         console.error('Error:', error);
-        document.getElementById('balanceStatus').textContent = 'Error al cargar datos';
+        document.getElementById('balanceStatus').textContent = 'Error loading data';
         document.getElementById('transactionList').innerHTML = `
             <p style="color: #ff4757; text-align: center;">
-                Error al cargar transacciones: ${error.message}
+                Error loading transactions: ${error.message}
             </p>
         `;
     }
@@ -632,15 +632,15 @@
 
 
 function formatMySQLDate(mysqlDate) {
-    if (!mysqlDate) return 'Fecha no disponible';
+    if (!mysqlDate) return 'Unavailable date';
     
     // Reemplazar espacio por 'T' y agregar 'Z' para zona horaria UTC
     const isoDate = mysqlDate.replace(' ', 'T') + 'Z';
     const date = new Date(isoDate);
     
     if (isNaN(date.getTime())) {
-        console.error('Fecha inválida:', mysqlDate);
-        return 'Fecha inválida';
+        console.error('Invalid date:', mysqlDate);
+        return 'Invalid date';
     }
     
     // Opciones de formato para español
@@ -707,12 +707,12 @@ function formatMySQLDate(mysqlDate) {
                 const method = document.getElementById('depositMethod').value;
                 
                 if (!amount || !method) {
-                    alert('Por favor completa todos los campos');
+                    alert('Please complete all fields');
                     return;
                 }
                 
                 if (amount < 1) {
-                    alert('El monto mínimo es $1.00');
+                    alert('The minimum amount is $1.00');
                     return;
                 }
                 
@@ -720,7 +720,7 @@ function formatMySQLDate(mysqlDate) {
                     // Deshabilitar botón durante el procesamiento
                     const depositBtn = document.getElementById('depositBtn');
                     depositBtn.disabled = true;
-                    depositBtn.textContent = 'Procesando...';
+                    depositBtn.textContent = 'Processing...';
                     
                     // Enviar solicitud al endpoint
                     const response = await fetch('/db/deposit', {
@@ -731,28 +731,28 @@ function formatMySQLDate(mysqlDate) {
                         body: JSON.stringify({
                             userId: currentUser.id,
                             amount: amount,
-                            description: `Depósito via ${method}`
+                            description: `Deposit via ${method}`
                         })
                     });
                     
-                    if (!response.ok) throw new Error('Error en el depósito');
+                    if (!response.ok) throw new Error('Deposit error');
                     
                     const result = await response.json();
                     
                     // Actualizar UI
                     await loadUserData();
-                    alert(`Depósito de $${amount.toFixed(2)} realizado con éxito`);
+                    alert(`Deposit of $${amount.toFixed(2)} successfully completed`);
                     
                     // Resetear formulario
                     document.getElementById('depositForm').reset();
                     
                 } catch (error) {
                     console.error('Error:', error);
-                    alert(`Error al procesar depósito: ${error.message}`);
+                    alert(`Error processing deposit: ${error.message}`);
                 } finally {
                     const depositBtn = document.getElementById('depositBtn');
                     depositBtn.disabled = false;
-                    depositBtn.textContent = 'Depositar Fondos';
+                    depositBtn.textContent = 'Deposit Funds';
                 }
             });
             
@@ -763,17 +763,17 @@ function formatMySQLDate(mysqlDate) {
                 const method = document.getElementById('withdrawMethod').value;
                 
                 if (!amount || !method) {
-                    alert('Por favor completa todos los campos');
+                    alert('Please complete all fields');
                     return;
                 }
                 
                 if (amount < 1) {
-                    alert('El monto mínimo es $1.00');
+                    alert('The minimum amount is $1.00');
                     return;
                 }
                 
                 if (amount > currentBalance) {
-                    alert(`No tienes suficientes fondos disponibles. Máximo: $${currentBalance.toFixed(2)}`);
+                    alert(`You do not have sufficient funds available. Maximum available: $${currentBalance.toFixed(2)}`);
                     return;
                 }
                 
