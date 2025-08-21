@@ -16,7 +16,7 @@
     <p></p>
     <div class="wrapper">
         <form>
-            <h1>Register</h1>
+            <h1>Sign Up</h1>
             <div class="input-box">
                 <input type="text" id="reg-username" placeholder="Username" required>
                 <i class='bx bxs-user'></i>
@@ -34,7 +34,7 @@
             <button class="btn" onclick="registerUser()">Submit</button>
 
             <div class="register-link">
-                <p>Have already an account? <a href="/login">Sign up</a></p>
+                <p>Already have an account? <a href="/login">Log In</a></p>
             </div>
 
         </form>
@@ -63,14 +63,14 @@
                 const contentType = response.headers.get('content-type');
                 if (!contentType || !contentType.includes('application/json')) {
                 const text = await response.text();
-                throw new Error(`Respuesta inesperada: ${text.substring(0, 100)}...`);
+                throw new Error(`Unexpected response: ${text.substring(0, 100)}...`);
                 }
 
                 const data = await response.json();
 
                 if (!response.ok) {
                 alert(data.message);
-                throw new Error(data.error || 'Error desconocido');
+                throw new Error(data.error || 'Unknown error');
                 }
                 
                 
@@ -89,7 +89,7 @@
             } catch (error) {
                 // responseElement.textContent = `Error: ${error.message}`;
                 // responseElement.style.color = 'red';
-                console.error('Error en registro:', error);
+                console.error('Error in registration:', error);
                 // alert("Usuario o correo ocupados intenta con otros diferentes.");
             }
         }

@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Quantia - Buscador de Acciones</title>
+    <title>Quantia - Stock Finder</title>
     <style>
         * {
             margin: 0;
@@ -504,7 +504,6 @@
                     <li><a href="/market" class="active">Market</a></li>
                     <li><a href="/balance" >Balance</a></li>
                     <li><a href="/port-selector">Portfolio</a></li>
-                    <li><a href="/analyse">Noticias</a></li>
                 </ul>
             </nav>
 <div class="user-profile" onclick="toggleUserMenu(event)">
@@ -524,24 +523,24 @@
         <div class="menu-items">
             <div class="menu-item" onclick="handleMenuClick('profile')">
                 <span>👤</span>
-                Ver Perfil
+                Profile
             </div>
             
             <div class="menu-item" onclick="handleMenuClick('settings')">
                 <span>⚙️</span>
-                Configuración
+                Settings
             </div>
             
             <div class="menu-item" onclick="handleMenuClick('help')">
                 <span>❓</span>
-                Ayuda
+                Help
             </div>
             
             <div class="menu-divider"></div>
             
             <div class="menu-item logout" onclick="handleMenuClick('logout')">
                 <span>🚪</span>
-                Cerrar Sesión
+                Log Out
             </div>
         </div>
     </div>
@@ -551,20 +550,20 @@
 
     <main class="main-container">
         <section class="hero-section">
-            <h1 class="hero-title">Buscador de Acciones</h1>
-            <p class="hero-subtitle">Encuentra y analiza acciones del mercado global con información en tiempo real</p>
+            <h1 class="hero-title">Stock Finder</h1>
+            <p class="hero-subtitle">Find and analyze global market stocks with real-time information</p>
         </section>
 
         <div class="search-container">
-            <input type="text" id="stockSearch" placeholder="Buscar acción (ej. Apple, Amazon, Tesla...)">
+            <input type="text" id="stockSearch" placeholder="Search stock (ex. Apple, Amazon, Tesla...)">
             <button class="search-btn" onclick="searchStocks()">
-                <span>Buscar</span>
+                <span>Search</span>
             </button>
         </div>
 
         <div id="searchResults">
             <div class="initial-message">
-                <p>Ingrese un término de búsqueda para comenzar a explorar el mundo de las inversiones</p>
+                <p>Enter a search term to start exploring the world of investing.</p>
             </div>
         </div>
     </main>
@@ -597,7 +596,7 @@
 
                 return data.results;
             } catch (error) {
-                console.error("Error al obtener datos:", error);
+                console.error("Error getting data:", error);
                 throw error;
             }
         }
@@ -607,11 +606,11 @@
             const resultsContainer = document.getElementById('searchResults');
             
             if (!searchInput) {
-                resultsContainer.innerHTML = '<p class="error">Por favor ingrese un término de búsqueda</p>';
+                resultsContainer.innerHTML = '<p class="error">Please enter a search term</p>';
                 return;
             }
             
-            resultsContainer.innerHTML = '<p class="loading">Buscando acciones en los mercados globales...</p>';
+            resultsContainer.innerHTML = '<p class="loading">Looking for stocks in global markets...</p>';
             
             try {
                 const stocks = await getStockSymbols(searchInput);
@@ -627,7 +626,7 @@
                             const priceResponse = await fetch(`/api/price/${stock.symbol}`);
                             
                             if (!priceResponse.ok) {
-                                throw new Error(`Error ${priceResponse.status} al obtener precio`);
+                                throw new Error(`Error ${priceResponse.status} when getting price`);
                             }
                             
                             const priceData = await priceResponse.json();
@@ -649,14 +648,14 @@
                                 <div class="stock-details">
                                     <span class="stock-exchange">${stock.exchange}</span>
                                     <span class="market-status ${priceData.isMarketOpen ? 'open' : 'closed'}">
-                                        ${priceData.isMarketOpen ? '🟢 Abierto' : '🔴 Cerrado'}
+                                        ${priceData.isMarketOpen ? '🟢 Open' : '🔴 Closed'}
                                     </span>
                                 </div>
                             </div>
                             `;
                         } catch (priceError) {
                             // Si hay error al obtener el precio, mostrar el stock sin precio
-                            console.error(`Error obteniendo precio para ${stock.symbol}:`, priceError);
+                            console.error(`Error getting price for ${stock.symbol}:`, priceError);
                             html += `
                             <div class="stock-item" onclick="selectStock('${stock.symbol}')" style="animation-delay: ${i * 0.1}s">
                                 <div class="stock-info">
@@ -665,7 +664,7 @@
                                         <span class="stock-name">${stock.instrument_name || stock.name}</span>
                                     </div>
                                     <div class="stock-price-info">
-                                        <span class="stock-price">Precio no disponible</span>
+                                        <span class="stock-price">Unavailable price</span>
                                     </div>
                                 </div>
                                 <div class="stock-details">
@@ -679,7 +678,7 @@
                     
                     resultsContainer.innerHTML = html;
                 } else {
-                    resultsContainer.innerHTML = '<p class="error">No se encontraron resultados para su búsqueda. Intente con otros términos.</p>';
+                    resultsContainer.innerHTML = '<p class="error">No results were found for your search. Try another search term.</p>';
                 }
             } catch (error) {
                 resultsContainer.innerHTML = `<p class="error">Error: ${error.message}</p>`;
@@ -687,7 +686,7 @@
         }
 
         function selectStock(symbol) {
-            console.log(`Stock seleccionado: ${symbol}`);
+            console.log(`Selected stock: ${symbol}`);
             // Aquí puedes redirigir a otra página o mostrar más detalles
             // window.location.href = `stock-details.html?symbol=${encodeURIComponent(symbol)}`;
         }

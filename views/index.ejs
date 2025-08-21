@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FinanceHub - Análisis Financiero</title>
+    <title>Quantia - Financial Analysis</title>
 
     <!-- Chart component -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
@@ -808,13 +808,13 @@
                     <li><a href="/market">Market</a></li>
                     <li><a href="/balance">Balance</a></li>
                     <li><a href="/port-selector">Portfolios</a></li>
-                    <li><a href="/analyse">Analyse</a></li>
+                    <li><a href="/analyse">Analysis</a></li>
                 </ul>
             </nav>
             <div class="div">
                 <% if (!user) { %>
         <!-- Mostrar botón de login si NO hay usuario -->
-                    <a class="login-btn" href="/login">Iniciar Sesión</a>
+                    <a class="login-btn" href="/login">Log In</a>
                 <% } else { %>
         <!-- Mostrar información del usuario si está logueado -->
                 <div class="user-profile" onclick="toggleUserMenu(event)">
@@ -834,24 +834,24 @@
         <div class="menu-items">
             <div class="menu-item" onclick="handleMenuClick('profile')">
                 <span>👤</span>
-                Ver Perfil
+                Profile
             </div>
             
             <div class="menu-item" onclick="handleMenuClick('settings')">
                 <span>⚙️</span>
-                Configuración
+                Settings
             </div>
             
             <div class="menu-item" onclick="handleMenuClick('help')">
                 <span>❓</span>
-                Ayuda
+                Help
             </div>
             
             <div class="menu-divider"></div>
             
             <div class="menu-item logout" onclick="handleMenuClick('logout')">
                 <span>🚪</span>
-                Cerrar Sesión
+                Log Out
             </div>
         </div>
     </div>
@@ -866,21 +866,21 @@
 
     <main class="main-container">
         <section class="hero-section">
-            <h1 class="hero-title">Análisis Financiero Inteligente</h1>
-            <p class="hero-subtitle">Explora mercados, analiza tendencias y toma decisiones informadas</p>
+            <h1 class="hero-title">Intelligent Financial Analysis</h1>
+            <p class="hero-subtitle">Explore markets, analyze trends, and make informed decisions</p>
             <div class="search-container">
-                <input type="text" class="search-box" placeholder="Buscar activos..." id="searchInput">
+                <input type="text" class="search-box" placeholder="Search assets..." id="searchInput">
                 <div class="search-icon">🔍</div>
                 <div class="search-results" id="searchResults"></div>
             </div>
         </section>
 
         <div class="categories">
-            <button class="category-btn active" onclick="filterAssets('all')">Todos</button>
-            <button class="category-btn" onclick="filterAssets('stocks')">Acciones</button>
-            <button class="category-btn" onclick="filterAssets('crypto')">Criptomonedas</button>
+            <button class="category-btn active" onclick="filterAssets('all')">All</button>
+            <button class="category-btn" onclick="filterAssets('stocks')">Stocks</button>
+            <button class="category-btn" onclick="filterAssets('crypto')">Cryptocurrencies</button>
             <button class="category-btn" onclick="filterAssets('etf')">ETFs</button>
-            <button class="category-btn" onclick="filterAssets('forex')">Divisas</button>
+            <button class="category-btn" onclick="filterAssets('forex')">Currency exchange</button>
         </div>
 
         <section class="market-overview">
@@ -910,7 +910,7 @@
         </section>
 
         <section class="trending-section">
-            <h2 class="section-title">Tendencias del Mercado</h2>
+            <h2 class="section-title">Market Trends</h2>
             <div class="trending-grid" id="trending-grid">
                 <div class="minichart-container">
                     <!-- IBM -->
@@ -925,11 +925,11 @@
                         </div>
                     </div>
                     <div class="chart-container" id="chartContainer">
-                        <div class="loading">Cargando datos iniciales...</div>
+                        <div class="loading">Loading initial data...</div>
                     </div>
                     <div class="minichart-footer">
-                        Última actualización: <span id="lastUpdate">-</span>
-                        <div class="refresh-info">Próxima actualización en <span id="countdown">60</span> segundos</div>
+                        Last update: <span id="lastUpdate">-</span>
+                        <div class="refresh-info"> Next update in <span id="countdown">60</span> seconds</div>
                     </div>
 
                 </div>
@@ -980,48 +980,48 @@
         </section>
 
         <section class="news-section">
-            <h2 class="section-title">Noticias Financieras</h2>
+            <h2 class="section-title">Financial News</h2>
             <div class="news-controls">
                 <div class="news-filters">
                     <div class="filter-group">
-                        <label for="categorySelect">📂 Categoría:</label>
+                        <label for="categorySelect">📂 Category:</label>
                         <select id="categorySelect" class="news-select" onchange="handleFilterChange()">
                             <option value="general">General</option>
-                            <option value="markets">Mercados</option>
-                            <option value="economy">Economía</option>
-                            <option value="business">Negocios</option>
-                            <option value="crypto">Criptomonedas</option>
-                            <option value="stocks">Acciones</option>
-                            <option value="forex">Divisas</option>
+                            <option value="markets">Markets</option>
+                            <option value="economy">Economy</option>
+                            <option value="business">Business</option>
+                            <option value="crypto">Cryptocurrencies</option>
+                            <option value="stocks">Stocks</option>
+                            <option value="forex">Currency exchange</option>
                         </select>
                     </div>
                     
                     <div class="filter-group">
-                        <label for="countSelect">🔢 Cantidad:</label>
+                        <label for="countSelect">🔢 Quantity:</label>
                         <select id="countSelect" class="news-select" onchange="handleFilterChange()">
-                            <option value="5">5 noticias</option>
-                            <option value="10" selected>10 noticias</option>
-                            <option value="15">15 noticias</option>
-                            <option value="20">20 noticias</option>
-                            <option value="25">25 noticias</option>
+                            <option value="5">5 news</option>
+                            <option value="10" selected>10 news</option>
+                            <option value="15">15 news</option>
+                            <option value="20">20 news</option>
+                            <option value="25">25 news</option>
                         </select>
                     </div>
                     
                     <div class="filter-group">
-                        <label for="regionSelect">🌍 Región:</label>
+                        <label for="regionSelect">🌍 Region:</label>
                         <select id="regionSelect" class="news-select" onchange="handleFilterChange()">
-                            <option value="USA" selected>Estados Unidos</option>
-                            <option value="EUROPE">Europa</option>
+                            <option value="USA" selected>USA</option>
+                            <option value="EUROPE">Europe</option>
                             <option value="ASIA">Asia</option>
-                            <option value="LATAM">Latinoamérica</option>
+                            <option value="LATAM">LATAM</option>
                             <option value="GLOBAL">Global</option>
                         </select>
                     </div>
                     
-                    <button class="news-refresh-btn" onclick="refreshNews()">🔄 Actualizar</button>
+                    <button class="news-refresh-btn" onclick="refreshNews()">🔄 Update</button>
                 </div>
                 
-                <div class="news-status" id="newsStatus">Cargando noticias...</div>
+                <div class="news-status" id="newsStatus">Loading news...</div>
             </div>
             <div class="news-grid" id="newsContainer">
                 <!-- Las noticias se cargarán aquí dinámicamente -->
@@ -1126,7 +1126,7 @@
 
                 return data.results 
             } catch (error) {
-                console.error("Error al obtener datos:", error);
+                console.error("Error getting data:", error);
                 throw error; // Re-lanzar el error para manejarlo en el llamador
             }
         }
@@ -1142,8 +1142,8 @@
             const newsStatus = document.getElementById('newsStatus');
             
             try {
-                newsStatus.textContent = 'Cargando noticias...';
-                newsContainer.innerHTML = '<div class="news-loading">⏳ Cargando noticias financieras...</div>';
+                newsStatus.textContent = 'Loading news...';
+                newsContainer.innerHTML = '<div class="news-loading">⏳ Loading financial news...</div>';
                 
 
                 let url;
@@ -1165,12 +1165,12 @@
                 await new Promise(resolve => setTimeout(resolve, 800)); // Simular delay de red
                 
                 displayNews(data.news);
-                newsStatus.textContent = `${data.count} noticias cargadas • ${data.region}`;
+                newsStatus.textContent = `${data.count} loaded news • ${data.region}`;
                 
             } catch (error) {
-                console.error('Error cargando noticias:', error);
-                newsContainer.innerHTML = '<div class="news-error">❌ Error al cargar las noticias. Inténtalo de nuevo.</div>';
-                newsStatus.textContent = 'Error al cargar noticias';
+                console.error('Error loading news:', error);
+                newsContainer.innerHTML = '<div class="news-error">❌ Error loading news. Please try again.</div>';
+                newsStatus.textContent = 'Error loading news';
             }
         }
 
@@ -1195,10 +1195,10 @@
         // Función para obtener el texto legible de la región
         function getRegionDisplayName(regionCode) {
             const regionNames = {
-                'USA': 'Estados Unidos',
-                'EUROPE': 'Europa',
+                'USA': 'USA',
+                'EUROPE': 'Europe',
                 'ASIA': 'Asia',
-                'LATAM': 'Latinoamérica',
+                'LATAM': 'LATAM',
                 'GLOBAL': 'Global'
             };
             return regionNames[regionCode] || regionCode;
@@ -1208,12 +1208,12 @@
         function getCategoryDisplayName(categoryCode) {
             const categoryNames = {
                 'general': 'General',
-                'markets': 'Mercados',
-                'economy': 'Economía',
-                'business': 'Negocios',
-                'crypto': 'Criptomonedas',
-                'stocks': 'Acciones',
-                'forex': 'Divisas'
+                'markets': 'Markets',
+                'economy': 'Economy',
+                'business': 'Bussines',
+                'crypto': 'Criptocurrency',
+                'stocks': 'Stocks',
+                'forex': 'Currency Exchanges'
             };
             return categoryNames[categoryCode] || categoryCode;
         }
@@ -1222,7 +1222,7 @@
             const newsContainer = document.getElementById('newsContainer');
             
             if (!newsArray || newsArray.length === 0) {
-                newsContainer.innerHTML = '<div class="news-error">📰 No hay noticias disponibles en este momento.</div>';
+                newsContainer.innerHTML = '<div class="news-error">📰 There is no news available at this time.</div>';
                 return;
             }
 
@@ -1270,7 +1270,7 @@
                 const date = new Date(cleanDate);
                 
                 if (isNaN(date.getTime())) {
-                    return 'Fecha no disponible';
+                    return 'Unavailable date';
                 }
                 
                 const now = new Date();
@@ -1278,11 +1278,11 @@
                 const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
                 
                 if (diffDays === 0) {
-                    return 'Hoy';
+                    return 'Today';
                 } else if (diffDays === 1) {
-                    return 'Ayer';
+                    return 'Yesterday';
                 } else if (diffDays < 7) {
-                    return `Hace ${diffDays} días`;
+                    return `${diffDays} days ago`;
                 } else {
                     return date.toLocaleDateString('es-ES', {
                         day: 'numeric',
@@ -1291,7 +1291,7 @@
                     });
                 }
             } catch (error) {
-                return 'Fecha no disponible';
+                return 'Unavailable date';
             }
         }
 
@@ -1306,8 +1306,8 @@
             const isLoggedIn = Math.random() > 0.5; // Simulación
             
             if (isLoggedIn) {
-                alert('¡Bienvenido de vuelta! Sesión iniciada correctamente.');
-                document.querySelector('.login-btn').textContent = 'Mi Cuenta';
+                alert('Welcome back! Successful log in.');
+                document.querySelector('.login-btn').textContent = 'My account';
             } else {
                 // En una implementación real, abriría un modal de login
                 const modal = createLoginModal();
@@ -1351,14 +1351,14 @@
             });
             event.target.classList.add('active');
 
-            console.log(`Filtrando por categoría: ${category}`);
+            console.log(`Filtering by category: ${category}`);
             // Aquí implementarías la lógica de filtrado real
         }
 
         // Funcionalidad para abrir detalles de activo
         function openAsset(symbol) {
-            console.log(`Abriendo detalles para: ${symbol}`);
-            alert(`Próximamente: Vista detallada de ${symbol} con gráficos, análisis técnico y noticias.`);
+            console.log(`Opening details for: ${symbol}`);
+            alert(`Coming soon: Detailed view of ${symbol} with charts, technical analysis and news. `);
         }
 
         // Animaciones y efectos adicionales
@@ -1451,7 +1451,7 @@ function handleMenuClick(action) {
             window.location.href = '/help';
             break;
         case 'logout':
-            if(confirm('¿Estás seguro de que quieres cerrar sesión?')) {
+            if(confirm('Do you really want to Log Out?')) {
                 // Hacer logout
                 window.location.href = '/logout';
             }

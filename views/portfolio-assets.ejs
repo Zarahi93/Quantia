@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mi Portafolio - FinanceHub</title>
+    <title>My Portfolio - Quantia</title>
     <!-- <style>
         * {
             margin: 0;
@@ -1587,7 +1587,7 @@
                     <li><a href="/market">Market</a></li>
                     <li><a href="/balance" >Balance</a></li>
                     <li><a href="/port-selector" class="active">Portfolio</a></li>
-                    <li><a href="/analyse">Analyse</a></li>
+                    <li><a href="/analyse">Analysis</a></li>
                 </ul>
             </nav>
             
@@ -1608,24 +1608,24 @@
         <div class="menu-items">
             <div class="menu-item" onclick="handleMenuClick('profile')">
                 <span>👤</span>
-                Ver Perfil
+                Profile
             </div>
             
             <div class="menu-item" onclick="handleMenuClick('settings')">
                 <span>⚙️</span>
-                Configuración
+                Settings
             </div>
             
             <div class="menu-item" onclick="handleMenuClick('help')">
                 <span>❓</span>
-                Ayuda
+                Help
             </div>
             
             <div class="menu-divider"></div>
             
             <div class="menu-item logout" onclick="handleMenuClick('logout')">
                 <span>🚪</span>
-                Cerrar Sesión
+                Log Out
             </div>
         </div>
     </div>
@@ -1635,14 +1635,14 @@
 
     <div class="main-container">
         <!-- <div class="header"> -->
-            <h1 class="portfolio-title">Mi Portafolio</h1>
-            <p class="portfolio-subtitle">Gestiona y supervisa tus inversiones en tiempo real</p>
+            <h1 class="portfolio-title">My Portfolio</h1>
+            <p class="portfolio-subtitle">Manage and monitor your investments in real time</p>
         <!-- </div> -->
 
         <div id="content">
             <div class="loading">
                 <div class="spinner"></div>
-                <p>Cargando datos del portafolio...</p>
+                <p>Loading portfolio data...</p>
             </div>
         </div>
     </div>
@@ -1663,7 +1663,7 @@
                 const response = await fetch('/db/portfolio/assets/' + portfolioId);
                 
                 if (!response.ok) {
-                    throw new Error('Error ' + response.status + ': No se pudo conectar con el servidor');
+                    throw new Error('Error ' + response.status + ': Could not connect to the server');
                 }
                 
                 const result = await response.json();
@@ -1675,7 +1675,7 @@
                     await fetchAssetPrices(assets);
                     renderPortfolioView(result.data);
                 } else {
-                    throw new Error('Formato de datos inválido en la respuesta del servidor');
+                    throw new Error('Invalid data format in server response');
                 }
             } catch (error) {
                 renderError(error.message);
@@ -1726,7 +1726,7 @@
             document.getElementById('content').innerHTML = 
                 '<div class="empty-state">' +
                     '<div class="empty-icon">⚠️</div>' +
-                    '<h3>Error al cargar el portafolio</h3>' +
+                    '<h3>Error loading portfolio</h3>' +
                     '<p>' + message + '</p>' +
                 '</div>';
         }
@@ -1802,8 +1802,8 @@
                             '</td>' +
                             '<td class="table-cell">' +
                                 '<div class="quantity-info">' +
-                                    '<div class="quantity-main">' + asset.quantity + ' acciones</div>' +
-                                    '<div class="quantity-sub">Compra promedio</div>' +
+                                    '<div class="quantity-main">' + asset.quantity + ' stocks</div>' +
+                                    '<div class="quantity-sub">Average purchase</div>' +
                                 '</div>' +
                             '</td>' +
                             '<td class="table-cell value-cell">' + formatCurrency(currentValue) + '</td>' +
@@ -1813,8 +1813,8 @@
                                 '<div class="gain-percent ' + getChangeClass(gainLossPercent) + '">' + formatPercentage(gainLossPercent) + '</div>' +
                             '</td>' +
                             '<td class="table-cell actions-cell">' +
-                                '<button class="action-btn btn-edit">Editar</button>' +
-                                '<button class="action-btn btn-sell">Vender</button>' +
+                                '<button class="action-btn btn-edit">Edit</button>' +
+                                '<button class="action-btn btn-sell">Sell</button>' +
                             '</td>' +
                         '</tr>';
                 }
@@ -1830,24 +1830,24 @@
                         '</div>' +
                     '</div>' +
                     '<div class="stat-card">' +
-                        '<div class="stat-label">Ganancia/Pérdida Diaria</div>' +
+                        '<div class="stat-label">Daily Profit/Loss</div>' +
                         '<div class="stat-value ' + getChangeClass(dailyGainLoss) + '">' + formatCurrency(dailyGainLoss) + '</div>' +
                         '<div class="stat-change ' + getChangeClass(dailyGainLossPercent) + '">' + formatPercentage(dailyGainLossPercent) + ' hoy</div>' +
                     '</div>' +
                     '<div class="stat-card">' +
-                        '<div class="stat-label">Total Invertido</div>' +
+                        '<div class="stat-label">Total Invested</div>' +
                         '<div class="stat-value">' + formatCurrency(data.total_value) + '</div>' +
-                        '<div class="stat-change neutral">Capital inicial</div>' +
+                        '<div class="stat-change neutral">Initial capital</div>' +
                     '</div>' +
                     '<div class="stat-card">' +
-                        '<div class="stat-label">Rendimiento Total</div>' +
+                        '<div class="stat-label">Total Performance</div>' +
                         '<div class="stat-value ' + getChangeClass(totalGainLossPercent) + '">' + formatPercentage(totalGainLossPercent) + '</div>' +
-                        '<div class="stat-change neutral">Desde el inicio</div>' +
+                        '<div class="stat-change neutral">From the beginning</div>' +
                     '</div>' +
                     '<div class="stat-card">' +
-                        '<div class="stat-label">Número de Posiciones</div>' +
+                        '<div class="stat-label">Number of Positions</div>' +
                         '<div class="stat-value">' + data.count + '</div>' +
-                        '<div class="stat-change neutral">Activos diferentes</div>' +
+                        '<div class="stat-change neutral">Different assets</div>' +
                     '</div>' +
                 '</div>' +
                 
@@ -1889,21 +1889,21 @@
                 
                 '<div class="investments-section">' +
                     '<div class="section-header">' +
-                        '<h2 class="section-title">Mis Inversiones</h2>' +
+                        '<h2 class="section-title">My Investments</h2>' +
                     '</div>' +
                     (data.assets && data.assets.length > 0 ?
                         '<div class="table-container">' +
                             '<table class="investments-table">' +
                                 '<thead class="table-header">' +
                                     '<tr>' +
-                                        '<th>Activo</th>' +
-                                        '<th>Precio Actual</th>' +
-                                        '<th>Cantidad</th>' +
-                                        '<th>Valor Total</th>' +
-                                        '<th>% Portafolio</th>' +
-                                        '<th>Ganancia/Pérdida</th>' +
-                                        // '<th>Rendimiento</th>' +
-                                        '<th>Acciones</th>' +
+                                        '<th>Asset</th>' +
+                                        '<th>Current price</th>' +
+                                        '<th>Amount</th>' +
+                                        '<th>Total value</th>' +
+                                        '<th>% Portfolio</th>' +
+                                        '<th>Profit/Loss</th>' +
+                                        // '<th>Performance</th>' +
+                                        '<th>Stocks</th>' +
                                     '</tr>' +
                                 '</thead>' +
                                 '<tbody>' +
@@ -1914,8 +1914,8 @@
                     :
                         '<div class="empty-state">' +
                             '<div class="empty-icon">📈</div>' +
-                            '<h3>No hay inversiones</h3>' +
-                            '<p>Agrega tu primera inversión para comenzar</p>' +
+                            '<h3>There are no investments</h3>' +
+                            '<p>Add your first investment to get started</p>' +
                         '</div>'
                     ) +
                 '</div>';

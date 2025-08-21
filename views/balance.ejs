@@ -472,7 +472,7 @@
             
             <div class="menu-item" onclick="handleMenuClick('settings')">
                 <span>⚙️</span>
-                Configuration
+                Settings
             </div>
             
             <div class="menu-item" onclick="handleMenuClick('help')">
@@ -534,7 +534,7 @@
                             <option value="paypal">PayPal</option>
                         </select>
                     </div>
-                    <button type="submit" class="transaction-btn deposit-btn" id="depositBtn">Deposit Funds</button>
+                    <button type="submit" class="transaction-btn deposit-btn" id="depositBtn">Deposit</button>
                 </form>
             </div>
 
@@ -564,7 +564,7 @@
                             <option value="paypal">PayPal</option>
                         </select>
                     </div>
-                    <button type="submit" class="transaction-btn withdraw-btn" id="withdrawBtn">Withdrawal method</button>
+                    <button type="submit" class="transaction-btn withdraw-btn" id="withdrawBtn">Withdrawal</button>
                 </form>
             </div>
         </section>
@@ -681,7 +681,7 @@ function formatMySQLDate(mysqlDate) {
                             ${isDeposit ? '↗️' : '↙️'}
                         </div>
                         <div class="transaction-details">
-                            <h4>${isDeposit ? 'Depósito' : 'Retiro'} - ${getMethodName(transaction.description)}</h4>
+                            <h4>${isDeposit ? 'Deposit' : 'Withdrawal'} - ${getMethodName(transaction.description)}</h4>
                             <p>${transaction.description}</p>
                         </div>
                     </div>
@@ -753,7 +753,7 @@ function formatMySQLDate(mysqlDate) {
                 } finally {
                     const depositBtn = document.getElementById('depositBtn');
                     depositBtn.disabled = false;
-                    depositBtn.textContent = 'Deposit Funds';
+                    depositBtn.textContent = 'Deposit';
                 }
             });
             
@@ -782,7 +782,7 @@ function formatMySQLDate(mysqlDate) {
                     // Deshabilitar botón durante el procesamiento
                     const withdrawBtn = document.getElementById('withdrawBtn');
                     withdrawBtn.disabled = true;
-                    withdrawBtn.textContent = 'Procesando...';
+                    withdrawBtn.textContent = 'Processing...';
                     
                     // Enviar solicitud al endpoint
                     const response = await fetch('/db/withdrawal', {
@@ -793,28 +793,28 @@ function formatMySQLDate(mysqlDate) {
                         body: JSON.stringify({
                             userId: currentUser.id,
                             amount: amount,
-                            description: `Retiro via ${method}`
+                            description: `Withdrawal via ${method}`
                         })
                     });
                     
-                    if (!response.ok) throw new Error('Error en el retiro');
+                    if (!response.ok) throw new Error('Withdrawal error');
                     
                     const result = await response.json();
                     
                     // Actualizar UI
                     await loadUserData();
-                    alert(`Retiro de $${amount.toFixed(2)} realizado con éxito`);
+                    alert(`Withdrawal of $${amount.toFixed(2)} was successful`);
                     
                     // Resetear formulario
                     document.getElementById('withdrawForm').reset();
                     
                 } catch (error) {
                     console.error('Error:', error);
-                    alert(`Error al procesar retiro: ${error.message}`);
+                    alert(`Error while processing withdrawal: ${error.message}`);
                 } finally {
                     const withdrawBtn = document.getElementById('withdrawBtn');
                     withdrawBtn.disabled = false;
-                    withdrawBtn.textContent = 'Retirar Fondos';
+                    withdrawBtn.textContent = 'Withdrawal';
                 }
             });
             
@@ -826,11 +826,11 @@ function formatMySQLDate(mysqlDate) {
                 if (currentAmount > currentBalance) {
                     e.target.style.borderColor = '#ff4757';
                     submitBtn.disabled = true;
-                    submitBtn.textContent = 'Fondos insuficientes';
+                    submitBtn.textContent = 'Insufficient funds';
                 } else {
                     e.target.style.borderColor = 'rgba(255, 255, 255, 0.15)';
                     submitBtn.disabled = false;
-                    submitBtn.textContent = 'Retirar Fondos';
+                    submitBtn.textContent = 'Withdrawal';
                 }
             });
         }
@@ -849,18 +849,18 @@ function formatMySQLDate(mysqlDate) {
         }
 
         function getMethodName(description) {
-            if (description.includes('bank')) return 'Transferencia bancaria';
-            if (description.includes('card')) return 'Tarjeta de débito';
-            if (description.includes('crypto')) return 'Criptomoneda';
+            if (description.includes('bank')) return 'Bank transfer';
+            if (description.includes('card')) return 'Debit card';
+            if (description.includes('crypto')) return 'Cryptocurrency';
             if (description.includes('paypal')) return 'PayPal';
-            return description || 'Otro método';
+            return description || 'Another method';
         }
 
         function getStatusName(status) {
             const statusMap = {
-                'completed': 'Completado',
-                'pending': 'Pendiente',
-                'failed': 'Fallido'
+                'completed': 'Completed',
+                'pending': 'Pending',
+                'failed': 'Failed'
             };
             return statusMap[status] || status;
         }
